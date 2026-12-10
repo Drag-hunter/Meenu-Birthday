@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Meenakshi ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1b1025, #44213d, #21152d);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear 0.7s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+  color: #f5c4dc;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(32px, 9vw, 48px);
+  color: #ffd6e8;
+  margin-bottom: 18px;
+}
+
+h2 {
+  color: #ffd6e8;
+  font-size: clamp(25px, 7vw, 34px);
+  margin-bottom: 16px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 520px;
+  color: #fff0f6;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 27px;
+  margin: 12px 7px;
+  background: #f5b5d0;
+  color: #32182b;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0 12px;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 13px;
+  padding: 13px 10px;
+  min-width: 67px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 25px;
+  color: #ffd6e8;
+}
+
+.time-box span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #f5c4dc;
+}
+
+.caption {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #f5c4dc;
+  margin-top: 12px;
+}
+
+.promise-text {
+  font-size: 23px;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+
+.no-message {
+  min-height: 28px;
+  color: #ffd6e8;
+  font-size: 15px;
+}
+
+.photo-card {
+  width: min(88vw, 390px);
+  cursor: pointer;
+}
+
+.photo-card img {
+  width: 100%;
+  max-height: 53vh;
+  object-fit: contain;
+  border-radius: 18px;
+  border: 2px solid rgba(255,220,235,0.65);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+.photo-card p {
+  margin: 18px auto 0;
+  font-size: 16px;
+}
+
+.tap-hint {
+  color: #f5c4dc;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+}
+
+.final-photo {
+  width: min(88vw, 390px);
+  max-height: 42vh;
+  object-fit: contain;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  border: 2px solid rgba(255,220,235,0.65);
+}
+
+.final-message {
+  padding-bottom: 15px;
+}
+
+.signature {
+  color: #ffd6e8;
+  margin-top: 22px;
+  font-size: 18px;
+  padding-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COUNTDOWN -->
+<section class="screen active" id="countdownScreen">
+
+  <div class="small">A SPECIAL SURPRISE AWAITS</div>
+
+  <h1>MEENAKSHI ✨</h1>
+
+  <p>
+    Someone special deserves a day<br>
+    filled with happiness and beautiful memories.
+  </p>
+
+  <div class="countdown">
+
+    <div class="time-box">
+      <strong id="days">00</strong>
+      <span>DAYS</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <span>SECONDS</span>
+    </div>
+
+  </div>
+
+  <div class="caption">
+    COUNTING DOWN TO YOUR SPECIAL DAY ❤️
+  </div>
+
+</section>
+
+<!-- BIRTHDAY INTRO -->
+<section class="screen" id="introScreen">
+
+  <div style="font-size:65px;">🎂</div>
+
+  <h1>HAPPY BIRTHDAY!</h1>
+
+  <h2>MEENAKSHI ❤️</h2>
+
+  <p>Today is all about YOU!</p>
+
+  <button onclick="beginSurprise()">
+    TAP TO BEGIN ❤️
+  </button>
+
+</section>
+
+<!-- PROMISE -->
+<section class="screen" id="promiseScreen">
+
+  <div style="font-size:55px;">🥺❤️</div>
+
+  <h2>One Little Promise...</h2>
+
+  <p class="promise-text">
+    Promise me you'll never leave me? 🥺❤️
+  </p>
+
+  <div>
+    <button onclick="acceptPromise()">YES ❤️</button>
+    <button onclick="rejectPromise()">NO 💔</button>
+  </div>
+
+  <p class="no-message" id="noMessage"></p>
+
+</section>
+
+<!-- MEMORY SLIDES -->
+<section class="screen" id="memoryScreen">
+
+  <h2 id="memoryTitle"></h2>
+
+  <div class="photo-card" onclick="nextMemory()">
+
+    <img id="memoryImage" src="" alt="A special memory">
+
+    <p id="memoryMessage"></p>
+
+  </div>
+
+  <div class="tap-hint">
+    TAP THE PHOTO TO CONTINUE ❤️
+  </div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+<section class="screen" id="finalScreen">
+
+  <img
+    class="final-photo"
+    src="images/together.jpg"
+    alt="Our picture together"
+  >
+
+  <h1>MY DEAR SIS ❤️</h1>
+
+  <p class="final-message">
+
+    When everyone walked away, you were the one I still had.
+    You became more than just a person in my life.
+    You became my sister, my comfort and one of the most
+    precious parts of my world.
+
+    <br><br>
+
+    I may not say it every day, but I am truly grateful
+    to have you. No matter where life takes us, I hope
+    this bond always stays close to our hearts.
+
+    <br><br>
+
+    Happy Birthday, Meenakshi.
+    You will always have a special place in my heart. ❤️
+
+  </p>
+
+  <div class="signature">
+    Your Little Brother ❤️
+  </div>
+
+</section>
+
+<script>
+
+// =================================
+// PREVIEW SETTING
+// =================================
+
+const previewMode = false;
+
+// TRUE  = Preview birthday surprise anytime
+// FALSE = Unlock only on birthday
+
+// =================================
+// BIRTHDAY DATE
+// =================================
+
+const birthday =
+  new Date("2026-12-15T00:00:00+05:30").getTime();
+
+let currentMemory = 0;
+let birthdayUnlocked = false;
+
+// =================================
+// MEMORY DATA
+// =================================
+
+const memories = [
+
+  {
+    image: "images/meenakshi1.jpg",
+    title: "A Sister Like You ❤️",
+    message: "Some people come into our lives and make everything feel a little less lonely. You are that person for me. I'm so thankful that I have you."
+  },
+
+  {
+    image: "images/meenakshi2.jpg",
+    title: "A Bond Close to My Heart",
+    message: "You are not just someone I know. You are someone I can call my own. Having a sister like you means more to me than words can explain."
+  },
+
+  {
+    image: "images/meenakshi3.jpg",
+    title: "Memories I'll Always Keep",
+    message: "Every little memory with you has its own place in my heart. Even the simplest moments become special when they involve you."
+  },
+
+  {
+    image: "images/meenakshi4.jpg",
+    title: "You Mean So Much",
+    message: "There were times when I felt like I had nobody. But having you in my life made those days easier. I hope you know how much you mean to me."
+  },
+
+  {
+    image: "images/meenakshi5.jpg",
+    title: "My Favourite Kind of Bond",
+    message: "I don't need a perfect bond. I just want this bond to stay real, honest and strong. I hope we always remain this close."
+  },
+
+  {
+    image: "images/meenakshi6.jpg",
+    title: "Always Special to Me",
+    message: "Even on days when we don't talk much, that doesn't change how important you are to me. You will always be someone special."
+  },
+
+  {
+    image: "images/meenakshi7.jpg",
+    title: "One More Beautiful Memory ❤️",
+    message: "If I could ask for one thing, it would be that life gives you endless reasons to smile. You deserve all the happiness in the world, sis."
+  }
+
+];
+
+// =================================
+// SCREEN CONTROL
+// =================================
+
+function showScreen(screenId) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenId).classList.add("active");
+
+  window.scrollTo(0, 0);
+
+}
+
+// =================================
+// BIRTHDAY UNLOCK
+// =================================
+
+function unlockBirthday() {
+
+  if (birthdayUnlocked) return;
+
+  birthdayUnlocked = true;
+
+  showScreen("introScreen");
+
+}
+
+// =================================
+// COUNTDOWN
+// =================================
+
+function updateCountdown() {
+
+  const now = Date.now();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    unlockBirthday();
+    return;
+  }
+
+  const d = Math.floor(
+    distance / (1000 * 60 * 60 * 24)
+  );
+
+  const h = Math.floor(
+    (distance / (1000 * 60 * 60)) % 24
+  );
+
+  const m = Math.floor(
+    (distance / (1000 * 60)) % 60
+  );
+
+  const s = Math.floor(
+    (distance / 1000) % 60
+  );
+
+  document.getElementById("days").textContent =
+    String(d).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(h).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(m).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(s).padStart(2, "0");
+
+}
+
+// =================================
+// START WEBSITE
+// =================================
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+if (previewMode === true) {
+
+  unlockBirthday();
+
+}
+
+// =================================
+// START SURPRISE AND MUSIC
+// =================================
+
+function beginSurprise() {
+
+  const music = document.getElementById("music");
+
+  music.play().catch(error => {
+    console.log("Audio playback could not start:", error);
+  });
+
+  showScreen("promiseScreen");
+
+}
+
+// =================================
+// PROMISE
+// =================================
+
+function acceptPromise() {
+
+  currentMemory = 0;
+
+  showMemory();
+
+}
+
+function rejectPromise() {
+
+  document.getElementById("noMessage").textContent =
+    "Hehe... I'll be waiting for your YES. 🥺❤️";
+
+}
+
+// =================================
+// MEMORY SLIDES
+// =================================
+
+function showMemory() {
+
+  const memory = memories[currentMemory];
+
+  document.getElementById("memoryTitle").textContent =
+    memory.title;
+
+  document.getElementById("memoryImage").src =
+    memory.image;
+
+  document.getElementById("memoryMessage").textContent =
+    memory.message;
+
+  showScreen("memoryScreen");
+
+}
+
+function nextMemory() {
+
+  currentMemory++;
+
+  if (currentMemory < memories.length) {
+
+    showMemory();
+
+  } else {
+
+    showScreen("finalScreen");
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
